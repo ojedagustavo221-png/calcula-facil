@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalculaFácil — Calculadoras de dinero gratis</title>
+<meta name="description" content="Calculadoras gratuitas de hipoteca, ahorro, IVA y tarifa freelance. Sin registro.">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#9da7b1;--acc:#f0883e}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,Segoe UI,Arial;background:var(--bg);color:var(--txt)}
+header,main,footer{max-width:980px;margin:auto;padding:20px}
+h1{margin:8px 0 4px}.sub{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;margin:10px 0 4px;color:var(--mut)}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0d1117;color:var(--txt)}
+button{margin-top:12px;width:100%;padding:11px;border:0;border-radius:8px;background:var(--acc);color:#111;font-weight:700;cursor:pointer}
+.res{margin-top:12px;font-size:18px}.res b{color:var(--acc)}
+.ad{border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mut);margin:20px 0}
+footer{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>CalculaFácil</h1>
+<p class="sub">Calculadoras de dinero gratis, sin registro. Resultados orientativos.</p>
+</header>
+<main>
+<div class="grid">
+<section class="card">
+<h2>Cuota de hipoteca</h2>
+<label>Préstamo (€)</label><input id="hp" type="number" value="150000">
+<label>Interés anual (%)</label><input id="hi" type="number" value="3">
+<label>Plazo (años)</label><input id="hy" type="number" value="25">
+<button onclick="hipoteca()">Calcular cuota</button>
+<p class="res" id="hres"></p>
+</section>
+
+<section class="card">
+<h2>Ahorro mensual para tu objetivo</h2>
+<label>Objetivo (€)</label><input id="go" type="number" value="10000">
+<label>Interés anual (%)</label><input id="gi" type="number" value="2">
+<label>Plazo (meses)</label><input id="gm" type="number" value="24">
+<button onclick="ahorro()">Calcular aporte</button>
+<p class="res" id="gres"></p>
+</section>
+
+<section class="card">
+<h2>IVA e IRPF de una factura</h2>
+<label>Base sin IVA (€)</label><input id="vb" type="number" value="1000">
+<label>IVA (%)</label><input id="vi" type="number" value="21">
+<label>Retención IRPF (%)</label><input id="vr" type="number" value="15">
+<button onclick="factura()">Calcular factura</button>
+<p class="res" id="vres"></p>
+</section>
+
+<section class="card">
+<h2>Precio mínimo por hora freelance</h2>
+<label>Objetivo neto anual (€)</label><input id="fo" type="number" value="24000">
+<label>Gastos anuales (€)</label><input id="fe" type="number" value="4000">
+<label>Horas facturables al año</label><input id="fh" type="number" value="1200">
+<button onclick="hora()">Calcular precio/hora</button>
+<p class="res" id="fres"></p>
+</section>
+</div>
+
+<!-- MONETIZACION: pega aqui el codigo de AdSense cuando exista cuenta. Sin cuenta no hay anuncios. -->
+<div class="ad">Espacio reservado para publicidad</div>
+
+<section class="card">
+<h2>Pack descargable</h2>
+<p>Kit de control de gastos y ahorro en Excel/Sheets. Pago único.</p>
+<!-- SUSTITUIR por enlace real de Gumroad/Etsy cuando se publique. -->
+<p><b>Precio orientativo: 4,99 €</b></p>
+</section>
+</main>
+<footer>CalculaFácil · Cifras orientativas, no son asesoramiento financiero.</footer>
+<script>
+const fmt=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:2});
+const num=id=>parseFloat(document.getElementById(id).value)||0;
+function hipoteca(){const P=num('hp'),r=num('hi')/100/12,n=num('hy')*12;const q=r>0?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;document.getElementById('hres').innerHTML='Cuota estimada: <b>'+fmt(q)+'</b>/mes';}
+function ahorro(){const G=num('go'),r=num('gi')/100/12,n=num('gm');const q=r>0?G*r/(Math.pow(1+r,n)-1):G/n;document.getElementById('gres').innerHTML='Aparta <b>'+fmt(q)+'</b>/mes';}
+function factura(){const B=num('vb'),iva=B*num('vi')/100,irpf=B*num('vr')/100;document.getElementById('vres').innerHTML='IVA: <b>'+fmt(iva)+'</b> · IRPF: '+fmt(irpf)+' · Total a cobrar: <b>'+fmt(B+iva-irpf)+'</b>';}
+function hora(){const q=(num('fo')+num('fe'))/num('fh');document.getElementById('fres').innerHTML='Precio mínimo: <b>'+fmt(q)+'/hora</b> (base, sin IVA)';}
+[hipoteca,ahorro,factura,hora].forEach(f=>f());
+</script>
+</body>
+</html>
